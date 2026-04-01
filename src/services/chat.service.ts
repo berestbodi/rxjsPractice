@@ -4,14 +4,17 @@ import {
   distinctUntilChanged,
   filter,
   map,
+  withLatestFrom,
 } from "rxjs/operators";
+import { userStoreService } from "./userStore.service";
 
 const message$$ = new Subject<string>();
 const system$$ = new Subject<string>();
 
 const userMessage$ = message$$.pipe(
   filter((msg) => msg.length > 3),
-  map((msg) => `USER: ${msg.toUpperCase()}`),
+  withLatestFrom(userStoreService.user$),
+  map(([msg, userName]) => `${userName.toUpperCase()}: ${msg.toUpperCase()}`),
   debounceTime(300),
   distinctUntilChanged(),
 );
