@@ -1,0 +1,58 @@
+.container {
+  padding: 24px;
+  background: #1e1c1f;
+  color: #fff;
+  border-radius: 16px;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.displayCard {
+  background: #2b282c;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #00ffcc;
+}
+
+.displayCard strong {
+  color: #00ffcc;
+  font-size: 1.2rem;
+}
+
+.settingsCard {
+  display: flex;
+  gap: 10px;
+  background: #2b282c;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background: #1a1a1a;
+  color: white;
+}
+
+.button {
+  padding: 10px 20px;
+  background: #00ffcc;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.button:hover {
+  opacity: 0.8;
+}

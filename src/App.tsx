@@ -1,19 +1,14 @@
-import { useState } from "react";
 import "./App.css";
-import { RxSmartCounter } from "./components/Counters/Counter";
-import ClickCounter from "./components/Counters/ClickCounter";
+import { MultiUserStore } from "./components/MultiUserStore/MultiUserStore";
+import { RxChatSimulator } from "./components/RxChatSimulator/RxChatSimulator";
+import { UserList } from "./components/UserList/UserList";
 
 function App() {
-  const [showCounter, setShowCounter] = useState(true);
-
   return (
-    <div style={{ padding: "50px" }}>
-      <button onClick={() => setShowCounter(!showCounter)}>
-        {showCounter ? "Видалити лічильник" : "Показати лічильник"}
-      </button>
-      <hr />
-      {showCounter ? <RxSmartCounter /> : <p>Лічильник видалено</p>}
-      <ClickCounter />
+    <div style={{ padding: "50px", margin: "0 auto", minWidth: "500px" }}>
+      <RxChatSimulator />
+      <MultiUserStore />
+      <UserList />
     </div>
   );
 }
