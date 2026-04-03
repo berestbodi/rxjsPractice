@@ -1,21 +1,15 @@
-import { useState } from "react";
 import "./App.css";
-import { RxSmartCounter } from "./components/Counters/Counter";
-import ClickCounter from "./components/Counters/ClickCounter";
+import { GlobalLoader } from "./components/GlobalLoader/GlobalLoader";
+import { Visualizer } from "./components/Visualizer/Visualizer";
+import { loadingService } from "./services/loading.service";
 
-function App() {
-  const [showCounter, setShowCounter] = useState(true);
-
+export default function App() {
   return (
     <div style={{ padding: "50px" }}>
-      <button onClick={() => setShowCounter(!showCounter)}>
-        {showCounter ? "Видалити лічильник" : "Показати лічильник"}
-      </button>
-      <hr />
-      {showCounter ? <RxSmartCounter /> : <p>Лічильник видалено</p>}
-      <ClickCounter />
+      <GlobalLoader />
+      <button onClick={() => loadingService.show()}>Увімкнути лоадер</button>
+      <button onClick={() => loadingService.hide()}>Вимкнути лоадер</button>
+      <Visualizer />
     </div>
   );
 }
-
-export default App;
